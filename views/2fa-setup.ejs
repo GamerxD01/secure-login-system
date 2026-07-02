@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Set up Two-Factor Authentication</title>
+  <%- include('partials-head') %>
+</head>
+<body>
+  <div class="card">
+    <h1>Set up two-factor authentication</h1>
+
+    <% if (alreadyEnabled) { %>
+      <p>Two-factor authentication is already enabled on your account.</p>
+      <a class="btn" href="/dashboard">Back to dashboard</a>
+    <% } else { %>
+      <p class="muted">Scan this QR code with an authenticator app (Google Authenticator, Authy, 1Password, etc.), then enter the 6-digit code to confirm.</p>
+
+      <img src="<%= qrDataUrl %>" alt="2FA QR code" class="qr-code" />
+
+      <p class="muted">Or enter this key manually: <code><%= secret %></code></p>
+
+      <% if (errors && errors.length) { %>
+        <div class="alert alert-error">
+          <ul>
+            <% errors.forEach(function(e) { %>
+              <li><%= e.msg %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/2fa/setup" novalidate>
+        <label for="token">Confirmation code</label>
+        <input type="text" id="token" name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus />
+        <button type="submit">Confirm & enable</button>
+      </form>
+
+      <p class="muted"><a href="/dashboard">Cancel</a></p>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "secure-login-system",
+  "version": "1.0.0",
+  "description": "A secure login web app with hashed passwords, session management, and optional 2FA",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.2.0",
+    "otplib": "^12.0.1",
+    "qrcode": "^1.5.4"
+  }
+}
